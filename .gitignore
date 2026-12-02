@@ -1,0 +1,25 @@
+# Environment secrets
+.env
+.env.*
+backend/.env
+!.env.example
+!backend/.env.example
+
+# Python
+backend/venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Node / Vite
+frontend/node_modules/
+node_modules/
+frontend/dist/
+dist/
+*.local
+*.tsbuildinfo
+
+# OS / Editor
+.DS_Store
+Thumbs.db
