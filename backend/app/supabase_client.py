@@ -1,9 +1,11 @@
 import os
+from pathlib import Path
 from dotenv import load_dotenv
 from supabase import create_client, Client
 
-# Load environment variables from .env file
-load_dotenv()
+# Load environment variables from backend/.env if present (Vercel injects env vars directly)
+_backend_env = Path(__file__).resolve().parent.parent / ".env"
+load_dotenv(dotenv_path=_backend_env if _backend_env.exists() else None)
 
 SUPABASE_URL: str = os.getenv("SUPABASE_URL", "").strip()
 SUPABASE_KEY: str = os.getenv("SUPABASE_KEY", "").strip()
